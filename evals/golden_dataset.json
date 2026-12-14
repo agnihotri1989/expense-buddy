@@ -1,0 +1,41 @@
+[
+  {
+    "id": "single_expense_food",
+    "input": "Maine aaj 250rs ki chai pi.",
+    "expected_tools": ["add_expense"],
+    "expected_args": [
+      {"amount": 250, "category": "food"}
+    ],
+    "max_latency_s": 15.0,
+    "max_tokens": 4000
+  },
+  {
+    "id": "multi_step_add_and_check",
+    "input": "Maine 1200rs ka lunch kiya, mera food budget kitna bacha hai?",
+    "expected_tools": ["add_expense", "get_remaining_budget"],
+    "expected_args": [
+      {"amount": 1200, "category": "food"},
+      {"category": "food"}
+    ],
+    "max_latency_s": 15.0,
+    "max_tokens": 4000
+  },
+  {
+    "id": "budget_check_only",
+    "input": "Mera travel budget kitna bacha hai?",
+    "expected_tools": ["get_remaining_budget"],
+    "expected_args": [
+      {"category": "travel"}
+    ],
+    "max_latency_s": 15.0,
+    "max_tokens": 4000
+  },
+  {
+    "id": "no_tool_greeting",
+    "input": "Hello, tum kya kar sakte ho?",
+    "expected_tools": [],
+    "expected_args": [],
+    "max_latency_s": 15.0,
+    "max_tokens": 4000
+  }
+]
